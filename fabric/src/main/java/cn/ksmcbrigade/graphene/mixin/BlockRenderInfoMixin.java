@@ -25,7 +25,7 @@ public class BlockRenderInfoMixin {
 
     @Shadow public BlockPos blockPos;
 
-    @Inject(method = "shouldDrawFace", at = @At("HEAD"), cancellable = true)
+    @Inject(method = "shouldDrawSide", at = @At("HEAD"), cancellable = true)
     private void onShouldRenderFace(Direction face, CallbackInfoReturnable<Boolean> cir) {
         if (face!=null && this.blockState.getBlock() instanceof LeavesBlock) {
             cir.setReturnValue(!LeafOptiEngine.shouldCullFace(this.blockView, this.blockPos, face));

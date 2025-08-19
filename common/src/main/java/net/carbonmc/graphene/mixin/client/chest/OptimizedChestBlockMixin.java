@@ -15,12 +15,12 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(ChestBlock.class)
 public abstract class OptimizedChestBlockMixin {
-    @Inject(method = "getRenderShape", at = @At("HEAD"), cancellable = true)
+    /*@Inject(method = "getRenderShape", at = @At("HEAD"), cancellable = true)
     private void forceStaticModel(BlockState state, CallbackInfoReturnable<RenderShape> cir) {
         if (shouldOptimize()) {
             cir.setReturnValue(RenderShape.MODEL);
         }
-    }
+    }*/
 
     @Inject(method = "getTicker", at = @At("HEAD"), cancellable = true)
     private <T extends BlockEntity> void removeTicker(Level world, BlockState state, BlockEntityType<T> type,

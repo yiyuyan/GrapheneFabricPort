@@ -15,12 +15,12 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(EnderChestBlock.class)
 public abstract class OptimizedEnderChestMixin {
-    @Inject(method = "getRenderShape", at = @At("HEAD"), cancellable = true)
+    /*@Inject(method = "getRenderShape", at = @At("HEAD"), cancellable = true)
     private void controlEnderRendering(BlockState state, CallbackInfoReturnable<RenderShape> cir) {
         if (shouldOptimizeEnder()) {
             cir.setReturnValue(RenderShape.MODEL);
         }
-    }
+    }*/
 
     @Inject(method = "getTicker", at = @At("HEAD"), cancellable = true)
     private <T extends BlockEntity> void removeTicker(Level world, BlockState state, BlockEntityType<T> type,
