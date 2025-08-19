@@ -2,6 +2,8 @@ package net.carbonmc.graphene.util;
 
 import net.minecraft.nbt.CompoundTag;
 
+import java.util.Optional;
+
 public class KryoNBTUtil {
     public static final String KRYO_MARKER = "KryoData";
 
@@ -19,7 +21,8 @@ public class KryoNBTUtil {
         if (tag == null || !tag.contains(KRYO_MARKER))
             return tag;
 
-        byte[] kryoData = tag.getByteArray(KRYO_MARKER);
+        Optional<byte[]> bytes = tag.getByteArray(KRYO_MARKER);
+        byte[] kryoData = bytes.orElseGet(() -> new byte[]{});
         return KryoContext.deserialize(kryoData);
     }
 }

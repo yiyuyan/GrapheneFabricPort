@@ -10,18 +10,19 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+import java.lang.reflect.Field;
 import java.util.ArrayDeque;
 import java.util.Deque;
+import java.util.List;
 
 @Mixin(PoseStack.class)
 public class MixinPoseStack {
 
-    @Shadow @Final
-    private Deque<PoseStack.Pose> poseStack;
+    @Shadow @Final private List<PoseStack.Pose> poses;
     private final Deque<PoseStack.Pose> pool = new ArrayDeque<>();
     @Inject(method = "pushPose", at = @At("HEAD"), cancellable = true)
     private void onPush(CallbackInfo ci) {
-        PoseStack.Pose top = this.poseStack.getLast();
+        PoseStack.Pose top = this.poses.getLast();
         PoseStack.Pose reused = this.pool.pollLast();
 
         if (reused == null) {
@@ -33,20 +34,24 @@ public class MixinPoseStack {
             reused.normal().set(top.normal());
         }
 
-        this.poseStack.addLast(reused);
+        this.poses.addLast(reused);
         ci.cancel();
     }
     @Inject(method = "popPose", at = @At("HEAD"), cancellable = true)
     private void onPop(CallbackInfo ci) {
-        this.pool.addLast(this.poseStack.removeLast());
+        this.pool.addLast(this.poses.removeLast());
         ci.cancel();
     }
     private static PoseStack.Pose createPose(Matrix4f pose, Matrix3f normal) {
         try {
-            java.lang.reflect.Constructor<PoseStack.Pose> ctr =
-                    PoseStack.Pose.class.getDeclaredConstructor(Matrix4f.class, Matrix3f.class);
-            ctr.setAccessible(true);
-            return ctr.newInstance(pose, normal);
+            PoseStack.Pose posed = new PoseStack.Pose();
+            Field  p = posed.getClass().getDeclaredField("pose");
+            Field n = posed.getClass().getDeclaredField("normal");
+            p.setAccessible(true);
+            n.setAccessible(true);
+            p.set(posed,pose);
+            n.set(posed,normal);
+            return posed;
         } catch (Exception e) {
             throw new RuntimeException("Failed to create PoseStack.Pose", e);
         }

@@ -22,7 +22,7 @@ public abstract class MixinJigsawBlockEntity {
     private void onSave(CompoundTag pTag, HolderLookup.Provider pRegistries, CallbackInfo ci) {
         kryo$cachedTag = KryoNBTUtil.optimizeWrite(pTag);
         if (kryo$cachedTag != pTag) {
-            Set<String> keys = kryo$cachedTag.getAllKeys();
+            Set<String> keys = kryo$cachedTag.keySet();
             for (String key : keys) {
                 if (!pTag.contains(key)) {
                     pTag.put(key, Objects.requireNonNull(kryo$cachedTag.get(key)));

@@ -24,6 +24,7 @@
     "server.MixinWorldGenRegion"
   ],
   "client": [
+    "client.accessors.GLCommandEncoderAccessor",
     "client.chest.OptimizedChestBlockMixin",
     "client.chest.OptimizedChestRenderer",
     "client.chest.OptimizedEnderChestMixin",
@@ -39,13 +40,11 @@
     "client.light.FastBamboo",
     "client.renderer.fix.EntityNameRendererMixin",
     "client.renderer.jump.EntityJumpRendererMixin",
-    "client.renderer.other.MixinPoseStack",
     "client.renderer.other.MixinVertexConsumer",
     "client.renderer.particle.MixinParticle",
     "client.renderer.particle.MixinParticleEngine",
     "client.renderer.particle.ParticleAccessor",
     "client.renderer.reflex.ReflexSchedulerMixin",
-    "client.renderer.skip.GameRendererMixin",
     "client.renderer.sky.MixinWorldRenderer",
     "client.title.TitleScreenMixin"
   ],

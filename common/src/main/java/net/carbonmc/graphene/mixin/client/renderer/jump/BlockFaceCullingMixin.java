@@ -14,14 +14,14 @@ import java.util.stream.Collectors;
 @Mixin(BlockModel.class)
 public abstract class BlockFaceCullingMixin {
 
-    @Inject(method = "getElements", at = @At("RETURN"), cancellable = true)
+    @Inject(method = "geometry", at = @At("RETURN"), cancellable = true)
     private void graphene$filterBackFace(CallbackInfoReturnable<List<BlockElement>> cir) {
         List<BlockElement> original = cir.getReturnValue();
         if (original == null || original.isEmpty()) return;
 
         cir.setReturnValue(original.stream()
                 .filter(element ->
-                        element.faces.keySet().stream()
+                        element.faces().keySet().stream()
                                 .anyMatch(face -> face.getAxisDirection() != Direction.AxisDirection.NEGATIVE)
                 )
                 .collect(Collectors.toList()));
