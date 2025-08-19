@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<component>
+  <configuration default="false" factoryName="Application" name="forge Data" singleton="false" type="Application">
+    <option name="MAIN_CLASS_NAME" value="net.minecraftforge.bootstrap.ForgeBootstrap"/>
+    <option name="VM_PARAMETERS" value="-Dnet.minecraftforge.gradle.GradleStart.srg.srg-mcp=F:\GRAP\Graphene121\forge\build\createSrgToMcp\output.srg -Dmixin.env.remapRefMap=true -Dmixin.env.refMapRemappingFile=F:\GRAP\Graphene121\forge\build\createSrgToMcp\output.srg -Djava.net.preferIPv6Addresses=system"/>
+    <option name="PROGRAM_PARAMETERS" value="--launchTarget forge_userdev_data --assetIndex 17 --assetsDir F:\.gradle\caches\forge_gradle\assets --gameDir . --mod graphene --all --output F:\GRAP\Graphene121\forge\src\generated\resources --existing F:\GRAP\Graphene121\forge\src\main\resources --mixin.config graphene.mixins.json --mixin.config graphene.forge.mixins.json"/>
+    <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$\forge\runs\data"/>
+    <module name="Graphene121.forge.main"/>
+    <envs>
+      <env name="MOD_CLASSES" value="modDataRun%%$PROJECT_DIR$\forge\build\sourcesSets\main"/>
+      <env name="MCP_MAPPINGS" value="official_1.21"/>
+    </envs>
+    <method v="2">
+      <option enabled="true" name="Make"/>
+      <option enabled="true" externalProjectPath="$PROJECT_DIR$" name="Gradle.BeforeRunTask" tasks=":forge:prepareDataCompile"/>
+    </method>
+  </configuration>
+</component>
