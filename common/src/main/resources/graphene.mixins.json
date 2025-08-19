@@ -1,0 +1,57 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "net.carbonmc.graphene.mixin",
+  "refmap": "${mod_id}.refmap.json",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+    "events.PlayerCloneEventMixin",
+    "MOFRP.EnderPearlMixin",
+    "other.DFUKILLER",
+    "other.MixinBoat",
+    "other.MixinJigsawBlockEntity",
+    "other.MixinServerLevel",
+    "other.MixinStructureTemplate",
+    "stack.InventoryMixin",
+    "stack.ItemEntityMixin",
+    "stack.ItemStackMixin",
+    "stack.fix.BucketItem",
+    "stack.fix.BucketItemAccessor",
+    "tickstop.EntityTypeMixin",
+    "tickstop.LevelMixin",
+    "villager.VillagerMoveOptimizationMixin"
+  ],
+  "server": [
+    "server.MixinWorldGenRegion"
+  ],
+  "client": [
+    "client.chest.OptimizedChestBlockMixin",
+    "client.chest.OptimizedChestRenderer",
+    "client.chest.OptimizedEnderChestMixin",
+    "client.culling.EntityRendererMixin",
+    "client.culling.LeafRenderMixin",
+    "client.culling.LevelRendererMixin",
+    "client.events.RegisterClientReloadListenersEventMixin",
+    "client.events.RenderNameTagEventMixin",
+    "client.fps.MinecraftMixin",
+    "client.fps.OptionsMixin",
+    "client.lang.mcmixinx",
+    "client.lang.uimixin",
+    "client.light.FastBamboo",
+    "client.renderer.fix.EntityNameRendererMixin",
+    "client.renderer.jump.EntityJumpRendererMixin",
+    "client.renderer.other.MixinPoseStack",
+    "client.renderer.other.MixinVertexConsumer",
+    "client.renderer.particle.MixinParticle",
+    "client.renderer.particle.MixinParticleEngine",
+    "client.renderer.particle.ParticleAccessor",
+    "client.renderer.reflex.ReflexSchedulerMixin",
+    "client.renderer.skip.GameRendererMixin",
+    "client.renderer.sky.MixinWorldRenderer",
+    "client.title.TitleScreenMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
+

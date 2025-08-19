@@ -13,6 +13,10 @@ pluginManagement {
             name = 'Sponge Snapshots'
             url = 'https://repo.spongepowered.org/repository/maven-public/'
         }
+        maven{
+            name = 'CurseForgeMaven'
+            url = 'https://cursemaven.com'
+        }
     }
 }
 
@@ -24,4 +28,4 @@ plugins {
 rootProject.name = 'MultiLoader-Template'
 include("common")
 include("fabric")
-include("forge")
+//include("forge")
