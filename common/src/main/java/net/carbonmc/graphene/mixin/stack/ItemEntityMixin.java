@@ -207,7 +207,7 @@ public abstract class ItemEntityMixin {
      */
     @Unique
     private boolean isSameItem(ItemStack a, ItemStack b) {
-        return ItemStack.isSameItemSameTags(a, b);
+        return ItemStack.isSameItem(a, b);
     }
 
     /**

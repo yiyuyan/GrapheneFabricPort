@@ -30,7 +30,7 @@ dependencies {
 
     compileOnly 'com.electronwill.night-config:core:3.6.0'
     compileOnly 'com.electronwill.night-config:toml:3.6.0'
-    implementation "curse.maven:forge-config-api-port-fabric-547434:5051714"
+    implementation "curse.maven:forge-config-api-port-fabric-547434:5397254"
 
     implementation 'com.esotericsoftware:kryo:5.6.2'
     implementation 'org.apache.commons:commons-math3:3.6.1'

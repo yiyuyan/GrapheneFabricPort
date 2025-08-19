@@ -12,7 +12,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(Minecraft.class)
 public class MinecraftMixin {
-    @Inject(method = "getFramerateLimit", at = @At("HEAD"), cancellable = true)
+    @Inject(
+            method =  "getFramerateLimit", at = @At("HEAD"), cancellable = true)
     private void onGetFramerateLimit(CallbackInfoReturnable<Integer> cir) {
         Minecraft instance = Minecraft.getInstance();
         if (!instance.isWindowActive()) {

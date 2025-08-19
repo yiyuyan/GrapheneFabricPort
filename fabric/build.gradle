@@ -1,6 +1,6 @@
 plugins {
     id 'multiloader-loader'
-    id 'fabric-loom' version '1.6-SNAPSHOT'
+    id 'fabric-loom' version '1.9-SNAPSHOT'
 }
 repositories {
     maven{
@@ -26,8 +26,8 @@ dependencies {
 
     modLocalRuntime('com.electronwill.night-config:toml:3.8.3')
     modLocalRuntime('com.electronwill.night-config:core:3.8.3')
-    modImplementation "curse.maven:forge-config-api-port-fabric-547434:5051714"
-    modImplementation "curse.maven:cloth-config-348521:5729136"
+    modImplementation "curse.maven:forge-config-api-port-fabric-547434:5397254"
+    modImplementation "curse.maven:cloth-config-348521:5729116"
     implementation 'com.esotericsoftware:kryo:5.6.2'
     implementation 'org.apache.commons:commons-math3:3.6.1'
     implementation 'com.google.guava:guava:31.1-jre'

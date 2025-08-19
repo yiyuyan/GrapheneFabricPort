@@ -10,6 +10,7 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
  * &#064;Author: KSmc_brigade
@@ -22,8 +23,8 @@ public class RegisterClientReloadListenersEventMixin {
     @Unique
     private boolean first = true;
 
-    @Inject(method = "createSearchTrees",at = @At("HEAD"))
-    private void create(CallbackInfo ci){
+    @Inject(method = "isEnforceUnicode",at = @At("HEAD"))
+    private void create(CallbackInfoReturnable<Boolean> cir){
         if(!first) return;
         ResourceManager.onRegisterReloadListeners(resourceManager);
         first = true;

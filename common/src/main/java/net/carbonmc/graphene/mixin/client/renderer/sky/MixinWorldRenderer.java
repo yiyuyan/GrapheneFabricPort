@@ -27,13 +27,7 @@ public class MixinWorldRenderer {
             cancellable = true
     )
     private void graphene$cancelSkyWhenUnderwater(
-            PoseStack poseStack,
-            Matrix4f projectionMatrix,
-            float partialTick,
-            Camera camera,
-            boolean bl,
-            Runnable runnable,
-            CallbackInfo ci
+            Matrix4f $$0, Matrix4f $$1, float $$2, Camera camera, boolean $$4, Runnable $$5, CallbackInfo ci
     ) {
         if (++tickCounter % CHECK_INTERVAL == 0 || !lastPos.equals(camera.getBlockPosition())) {
             BlockPos current = camera.getBlockPosition();

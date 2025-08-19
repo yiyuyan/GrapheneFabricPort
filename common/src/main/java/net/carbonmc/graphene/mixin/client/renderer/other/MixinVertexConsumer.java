@@ -1,6 +1,7 @@
 //能看到两位同学联合造势，真的...很（）了
 package net.carbonmc.graphene.mixin.client.renderer.other;
 
+import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import org.joml.Matrix3f;
 import org.joml.Matrix4f;
@@ -35,10 +36,10 @@ public interface MixinVertexConsumer {
      * @reason 避免临时 Vector3f
      */
     @Overwrite
-    default VertexConsumer normal(Matrix3f mat, float x, float y, float z) {
-        float nx = mat.m00 * x + mat.m10 * y + mat.m20 * z;
-        float ny = mat.m01 * x + mat.m11 * y + mat.m21 * z;
-        float nz = mat.m02 * x + mat.m12 * y + mat.m22 * z;
+    default VertexConsumer normal(PoseStack.Pose mat, float x, float y, float z) {
+        float nx = mat.normal().m00 * x + mat.normal().m10 * y + mat.normal().m20 * z;
+        float ny = mat.normal().m01 * x + mat.normal().m11 * y + mat.normal().m21 * z;
+        float nz = mat.normal().m02 * x + mat.normal().m12 * y + mat.normal().m22 * z;
         float len = (float) Math.sqrt(nx * nx + ny * ny + nz * nz);
         if (len != 0.0f) {
             len = 1.0f / len;

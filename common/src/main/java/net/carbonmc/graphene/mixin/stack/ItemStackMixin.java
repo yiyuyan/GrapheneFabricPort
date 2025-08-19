@@ -21,7 +21,7 @@ public abstract class ItemStackMixin {
         }
         int configMax = CoolConfig.maxStackSize.get();
         if (configMax > 0) {
-            int vanillaMax = this.getItem().getMaxStackSize();
+            int vanillaMax = this.getItem().getDefaultMaxStackSize();
             cir.setReturnValue(Math.min(configMax, vanillaMax));
         }
     }
@@ -32,7 +32,7 @@ public abstract class ItemStackMixin {
         }
         int configMax = CoolConfig.maxStackSize.get();
         if (configMax == 0) {
-            cir.setReturnValue(this.getItem().getMaxStackSize() > 1);
+            cir.setReturnValue(this.getItem().getDefaultMaxStackSize() > 1);
         }
     }
 }
