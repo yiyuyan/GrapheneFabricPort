@@ -15,14 +15,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(EntityRenderDispatcher.class)
 public class EntityJumpRendererMixin {
     @Inject(
-            method = "render(Lnet/minecraft/world/entity/Entity;DDDFFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V",
+            method = "render(Lnet/minecraft/world/entity/Entity;DDDFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V",
             at = @At("HEAD"),
             cancellable = true
     )
-    private void onRender(Entity entity, double x, double y, double z, float yaw,
-                          float partialTicks, PoseStack poseStack,
-                          MultiBufferSource bufferSource, int packedLight,
-                          CallbackInfo ci) {
+    private <E extends Entity> void onRender(E entity, double p_114386_, double p_114387_, double p_114388_, float p_114389_, PoseStack p_114391_, MultiBufferSource bufferSource, int p_114393_, CallbackInfo ci) {
 
         if (CoolConfig.skipOutlineWhenNoGlowing.get() &&
                 bufferSource instanceof OutlineBufferSource &&

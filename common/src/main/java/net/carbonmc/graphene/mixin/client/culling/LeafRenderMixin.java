@@ -14,13 +14,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(Block.class)
 public abstract class LeafRenderMixin {
-    @Inject(method = "shouldRenderFace", at = @At("HEAD"), cancellable = true)
-    private static void onShouldRenderFace(BlockState state, BlockGetter level,
-                                           BlockPos pos, Direction face,
-                                           BlockPos offsetPos,
-                                           CallbackInfoReturnable<Boolean> cir) {
+    /*@Inject(method = "shouldRenderFace", at = @At("HEAD"), cancellable = true)
+    private static void onShouldRenderFace(BlockState p_152445_, BlockState p_361252_, Direction face, CallbackInfoReturnable<Boolean> cir) {
         if (state.getBlock() instanceof LeavesBlock) {
             cir.setReturnValue(!LeafOptiEngine.shouldCullFace(level, pos, face));
         }
-    }
+    }*/
 }

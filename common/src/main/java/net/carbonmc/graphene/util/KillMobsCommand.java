@@ -48,9 +48,9 @@ public class KillMobsCommand {
             totalKilled += killed;
 
             if (killed > 0) {
-                player.sendSystemMessage(Component.literal("清除了 " + killed + " 个怪物"));
+                player.displayClientMessage(Component.literal("清除了 " + killed + " 个怪物"),false);
             } else {
-                player.sendSystemMessage(Component.literal("附近没有怪物"));
+                player.displayClientMessage(Component.literal("附近没有怪物"),false);
             }
         }
 

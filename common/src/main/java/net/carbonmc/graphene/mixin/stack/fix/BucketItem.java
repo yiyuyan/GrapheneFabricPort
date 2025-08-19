@@ -1,7 +1,7 @@
 package net.carbonmc.graphene.mixin.stack.fix;
 
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -26,7 +26,7 @@ public abstract class BucketItem {
             ),
             locals = LocalCapture.CAPTURE_FAILHARD
     )
-    private void onUse(Level level, Player player, InteractionHand hand, CallbackInfoReturnable<InteractionResultHolder<ItemStack>> cir, ItemStack itemStack) {
+    private void onUse(Level level, Player player, InteractionHand hand, CallbackInfoReturnable<InteractionResult> cir, ItemStack itemStack) {
         net.minecraft.world.item.BucketItem bucket = (net.minecraft.world.item.BucketItem)(Object)this;
         Fluid content = ((BucketItemAccessor)bucket).getContent();
 

@@ -17,7 +17,7 @@ public abstract class EntityNameRendererMixin<T extends Entity> {
             cancellable = true,
             remap = true
     )
-    private void onShouldShowName(T entity, CallbackInfoReturnable<Boolean> cir) {
+    private void onShouldShowName(T entity, double p_361299_, CallbackInfoReturnable<Boolean> cir) {
         if (entity instanceof Player) {
             cir.setReturnValue(true);
             return;

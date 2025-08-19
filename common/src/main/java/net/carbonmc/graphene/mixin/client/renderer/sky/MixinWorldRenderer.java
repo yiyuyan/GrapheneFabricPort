@@ -1,7 +1,9 @@
 package net.carbonmc.graphene.mixin.client.renderer.sky;
 
+import com.mojang.blaze3d.framegraph.FrameGraphBuilder;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Camera;
+import net.minecraft.client.renderer.FogParameters;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.FluidTags;
@@ -22,12 +24,12 @@ public class MixinWorldRenderer {
     private int tickCounter = 0;
 
     @Inject(
-            method = "renderSky",
+            method = "addSkyPass",
             at = @At("HEAD"),
             cancellable = true
     )
     private void graphene$cancelSkyWhenUnderwater(
-            Matrix4f pFrustumMatrix, Matrix4f pProjectionMatrix, float pPartialTick, Camera camera, boolean pIsFoggy, Runnable pSkyFogSetup, CallbackInfo ci
+            FrameGraphBuilder p_362870_, Camera camera, float p_363799_, FogParameters p_364999_, CallbackInfo ci
     ) {
         if (++tickCounter % CHECK_INTERVAL == 0 || !lastPos.equals(camera.getBlockPosition())) {
             BlockPos current = camera.getBlockPosition();

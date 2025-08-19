@@ -16,12 +16,12 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class GameRendererMixin {
 
     @Inject(
-            method = "_blitToScreen",
+            method = "blitToScreen",
             at = @At("HEAD"),
             cancellable = true
     )
-    private void graphene$fastBlit(int width, int height, boolean disableBlend, CallbackInfo ci) {
-        if (CoolConfig.fpsoo.get() == Boolean.FALSE || !disableBlend) {
+    private void graphene$fastBlit(int width, int height, CallbackInfo ci) {
+        if (CoolConfig.fpsoo.get() == Boolean.FALSE) {
             return;
         }
 

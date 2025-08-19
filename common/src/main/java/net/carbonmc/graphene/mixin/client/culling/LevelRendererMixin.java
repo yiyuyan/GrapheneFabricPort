@@ -26,7 +26,7 @@ public abstract class LevelRendererMixin {
     }
 
     @Redirect(
-            method = "renderLevel",
+            method = "renderBlockEntities",
             at = @At(
                     value = "INVOKE",
                     target = "Ljava/util/Set;iterator()Ljava/util/Iterator;"

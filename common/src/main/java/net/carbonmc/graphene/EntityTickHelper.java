@@ -73,14 +73,14 @@ public final class EntityTickHelper {
         CompletableFuture.runAsync(() -> {
             ENTITY_WHITELIST.set(ImmutableSet.copyOf(
                     CoolConfig.entityWhitelist.get().stream()
-                            .map(s -> BuiltInRegistries.ENTITY_TYPE.get(ResourceLocation.parse(s)))
+                            .map(s -> BuiltInRegistries.ENTITY_TYPE.get(ResourceLocation.parse(s)).get().value())
                             .filter(Objects::nonNull)
                             .collect(Collectors.toSet())
             ));
 
             ITEM_WHITELIST.set(ImmutableSet.copyOf(
                     CoolConfig.itemWhitelist.get().stream()
-                            .map(s -> BuiltInRegistries.ITEM.get(ResourceLocation.parse(s)))
+                            .map(s -> BuiltInRegistries.ITEM.get(ResourceLocation.parse(s)).get().value())
                             .filter(Objects::nonNull)
                             .collect(Collectors.toSet())
             ));

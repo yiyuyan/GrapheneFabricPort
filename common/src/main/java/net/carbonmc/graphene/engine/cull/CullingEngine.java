@@ -45,7 +45,7 @@ public class CullingEngine {
             return true;
         }
 
-        AABB box = entity.getBoundingBoxForCulling();
+        AABB box = entity.getBoundingBox();
         if (isInfiniteExtentsBox(box) || isVeryLargeBox(box)) {
             return true;
         }
