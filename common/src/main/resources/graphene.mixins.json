@@ -5,8 +5,6 @@
   "refmap": "${mod_id}.refmap.json",
   "compatibilityLevel": "JAVA_17",
   "mixins": [
-    "events.PlayerCloneEventMixin",
-    "MOFRP.EnderPearlMixin",
     "other.DFUKILLER",
     "other.MixinBoat",
     "other.MixinJigsawBlockEntity",

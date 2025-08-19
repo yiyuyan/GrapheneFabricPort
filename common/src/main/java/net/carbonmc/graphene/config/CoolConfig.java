@@ -34,9 +34,9 @@ public class CoolConfig {
     public static final ForgeConfigSpec.IntValue MAX_FPS;
     //
     public static final ForgeConfigSpec.BooleanValue skipOutlineWhenNoGlowing;
-    //minecraft高版本优化内容移植
+    /*//minecraft高版本优化内容移植
     public static final ForgeConfigSpec.BooleanValue FIX_PEARL_LEAK;
-    public static final ForgeConfigSpec.BooleanValue FIX_PROJECTILE_LERP;
+    public static final ForgeConfigSpec.BooleanValue FIX_PROJECTILE_LERP;*/
     // ==================== 渲染优化 | Rendering Optimization ====================
     public static final ForgeConfigSpec.BooleanValue ENABLEDCULL;
     public static final ForgeConfigSpec.IntValue CULLING_DEPTH;
@@ -173,10 +173,10 @@ public class CoolConfig {
                         o -> o instanceof String);
 
         BUILDER.pop(); // 粒子优化
-        BUILDER.push("高版本mc优化移植");
+        /*BUILDER.push("高版本mc优化移植");
         FIX_PEARL_LEAK   = BUILDER.define("fixPearlChunkLeak", true);
         FIX_PROJECTILE_LERP = BUILDER.define("fixProjectileInterpolation", true);
-        BUILDER.pop();
+        BUILDER.pop();*/
         // ==================== 渲染优化设置 | Rendering Optimization Settings ====================
         BUILDER.push("渲染优化 | Rendering Optimization");
         skipOutlineWhenNoGlowing = BUILDER

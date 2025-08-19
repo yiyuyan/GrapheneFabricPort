@@ -2,7 +2,6 @@
 package net.carbonmc.graphene;
 
 import cn.ksmcbrigade.graphene.Constants;
-import fuzs.forgeconfigapiport.api.config.v2.ForgeConfigRegistry;
 import net.carbonmc.graphene.config.CoolConfig;
 import net.minecraftforge.fml.config.ModConfig;
 import org.apache.logging.log4j.LogManager;
@@ -22,7 +21,7 @@ public class Graphene {
 		/*var modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
 		var forgeEventBus = MinecraftForge.EVENT_BUS;*/
 
-		ForgeConfigRegistry.INSTANCE.register(Constants.MOD_ID, ModConfig.Type.COMMON,CoolConfig.SPEC);
+		fuzs.forgeconfigapiport.fabric.api.forge.v4.ForgeConfigRegistry.INSTANCE.register(Constants.MOD_ID,ModConfig.Type.COMMON,CoolConfig.SPEC);
 
 		LOGGER.info("Initializing Graphene MOD v{}", VERSION);
 	}

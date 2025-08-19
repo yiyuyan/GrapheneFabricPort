@@ -7,15 +7,10 @@ import net.carbonmc.graphene.optimization.EntityOptimizer;
 import net.carbonmc.graphene.optimization.MemoryCleaner;
 import net.carbonmc.graphene.particles.AsyncParticleHandler;
 import net.carbonmc.graphene.util.KillMobsCommand;
-import net.carbonmc.graphene.util.PearlsChunkMap;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerWorldEvents;
-import net.minecraft.server.MinecraftServer;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.entity.Entity;
 
 public class ExampleMod implements ModInitializer {
     
@@ -34,11 +29,6 @@ public class ExampleMod implements ModInitializer {
         CommandRegistrationCallback.EVENT.register((commandDispatcher, commandBuildContext, commandSelection) -> KillMobsCommand.register(commandDispatcher));
 
         ServerTickEvents.END_SERVER_TICK.register(minecraftServer -> {
-            if (minecraftServer.getTickCount() % 6000 == 0) {   // 5 分钟
-                for (ServerLevel allLevel : minecraftServer.getAllLevels()) {
-                    PearlsChunkMap.get(allLevel).setDirty();
-                }
-            }
             AsyncParticleHandler.onServerTick();
             ChunkManager.onServerTick(minecraftServer);
             EntityActivator.onServerTick(minecraftServer);

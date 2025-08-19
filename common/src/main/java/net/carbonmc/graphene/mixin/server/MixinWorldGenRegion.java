@@ -42,6 +42,10 @@ public abstract class MixinWorldGenRegion {
                 .build();
     }
 
+    /**
+     * @author KSmc_brigade
+     * @reason re
+     */
     @Overwrite
     public ChunkAccess getChunk(int chunkX, int chunkZ) {
         long key = ((long)chunkX << 32) | (chunkZ & 0xFFFFFFFFL);
@@ -64,6 +68,10 @@ public abstract class MixinWorldGenRegion {
         return chunk;
     }
 
+    /**
+     * @author KSmc_brigade
+     * @reason re
+     */
     @Overwrite
     public BlockState getBlockState(BlockPos pos) {
         int chunkX = SectionPos.blockToSectionCoord(pos.getX());
@@ -71,6 +79,10 @@ public abstract class MixinWorldGenRegion {
         return getChunk(chunkX, chunkZ).getBlockState(pos);
     }
 
+    /**
+     * @author KSmc_brigade
+     * @reason re
+     */
     @Overwrite
     public FluidState getFluidState(BlockPos pos) {
         int chunkX = SectionPos.blockToSectionCoord(pos.getX());

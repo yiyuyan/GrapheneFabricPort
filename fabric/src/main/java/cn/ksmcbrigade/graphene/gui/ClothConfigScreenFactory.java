@@ -22,9 +22,9 @@ public final class ClothConfigScreenFactory {
 
         ConfigEntryBuilder eb = builder.entryBuilder();
 
-        ConfigCategory compat = builder.getOrCreateCategory(Component.literal("高版本优化移植"));
+        /*ConfigCategory compat = builder.getOrCreateCategory(Component.literal("高版本优化移植"));
         compat.addEntry(bool(eb, "修复珍珠泄漏", CoolConfig.FIX_PEARL_LEAK));
-        compat.addEntry(bool(eb, "修复抛射物插值", CoolConfig.FIX_PROJECTILE_LERP));
+        compat.addEntry(bool(eb, "修复抛射物插值", CoolConfig.FIX_PROJECTILE_LERP));*/
 
         ConfigCategory render = builder.getOrCreateCategory(Component.literal("渲染优化"));
         render.addEntry(bool(eb, "无发光实体时跳过轮廓", CoolConfig.skipOutlineWhenNoGlowing));
