@@ -46,7 +46,7 @@ public abstract class ReflexSchedulerMixin {
     private double smoothedDeltaNs = 0.0;
 
     @Inject(method = "<init>", at = @At("RETURN"))
-    private void reflex$init(Minecraft p_234219_, ItemInHandRenderer p_234220_, ResourceManager p_234221_, RenderBuffers p_234222_, CallbackInfo ci) {
+    private void reflex$init(CallbackInfo ci) {
         // 检测最佳可用计时方式
         if (GL.getCapabilities().GL_ARB_timer_query) {
             timingMode = MODE_TIMESTAMP;

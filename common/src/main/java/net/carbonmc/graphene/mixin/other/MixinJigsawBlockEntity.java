@@ -1,9 +1,10 @@
 package net.carbonmc.graphene.mixin.other;
 
 import net.carbonmc.graphene.util.KryoNBTUtil;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.block.entity.JigsawBlockEntity;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -16,10 +17,11 @@ import java.util.Set;
 
 @Mixin(JigsawBlockEntity.class)
 public abstract class MixinJigsawBlockEntity {
-    @Unique private CompoundTag kryo$cachedTag;
+    //not be supported in 1.21.6 and later
+    /*@Unique private CompoundTag kryo$cachedTag;
 
     @Inject(method = "saveAdditional", at = @At("HEAD"), cancellable = true)
-    private void onSave(CompoundTag pTag, HolderLookup.Provider pRegistries, CallbackInfo ci) {
+    private void onSave(ValueOutput p_421767_, CallbackInfo ci) {
         kryo$cachedTag = KryoNBTUtil.optimizeWrite(pTag);
         if (kryo$cachedTag != pTag) {
             Set<String> keys = kryo$cachedTag.keySet();
@@ -33,7 +35,7 @@ public abstract class MixinJigsawBlockEntity {
     }
 
     @ModifyVariable(method = "loadAdditional", at = @At("HEAD"), argsOnly = true)
-    private CompoundTag onLoad(CompoundTag tag) {
+    private ValueInput onLoad(ValueInput value) {
         return KryoNBTUtil.optimizeRead(tag);
-    }
+    }*/
 }
