@@ -8,6 +8,7 @@ import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.ParticleEngine;
 
 
+import net.minecraft.client.particle.ParticleGroup;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -17,7 +18,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import java.util.List;
 import java.util.Random;
 
-@Mixin(ParticleEngine.class)
+@Mixin(ParticleGroup.class)
 public abstract class MixinParticleEngine {
     @Unique
     private static final Random RANDOM = new Random();
@@ -34,14 +35,14 @@ public abstract class MixinParticleEngine {
             return;
         }
 
-        if (shouldApplyLOD(particle)) {
+        /*if (shouldApplyLOD(particle)) {
             handleParticleLOD(particle);
-        }
+        }*/
     }
 
     @Unique
     private void handleParticleLOD(Particle particle) {
-        Camera camera = Minecraft.getInstance().gameRenderer.getMainCamera();
+        /*Camera camera = Minecraft.getInstance().gameRenderer.getMainCamera();
         double distanceSq = particle.getBoundingBox().distanceToSqr(camera.getPosition());
         double threshold = CoolConfig.LOD_DISTANCE_THRESHOLD.get();
 
@@ -54,7 +55,7 @@ public abstract class MixinParticleEngine {
             }
         } else {
             ((ParticleAccessor)particle).setAlphaAccessor(1.0F);
-        }
+        }*/
     }
 
     @Unique

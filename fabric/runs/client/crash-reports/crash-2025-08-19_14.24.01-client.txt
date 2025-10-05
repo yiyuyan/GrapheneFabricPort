@@ -1,0 +1,201 @@
+---- Minecraft Crash Report ----
+// Shall we play a game?
+
+Time: 2025-08-19 14:24:01
+Description: Rendering screen
+
+java.lang.RuntimeException: Failed to create PoseStack.Pose
+	at knot//com.mojang.blaze3d.vertex.PoseStack.createPose(PoseStack.java:551)
+	at knot//com.mojang.blaze3d.vertex.PoseStack.handler$zma000$graphene$onPush(PoseStack.java:530)
+	at knot//com.mojang.blaze3d.vertex.PoseStack.pushPose(PoseStack.java)
+	at knot//net.minecraft.client.gui.components.SplashRenderer.render(SplashRenderer.java:24)
+	at knot//net.minecraft.client.gui.screens.TitleScreen.render(TitleScreen.java:263)
+	at knot//net.minecraft.client.gui.screens.Screen.renderWithTooltip(Screen.java:113)
+	at knot//net.minecraft.client.renderer.GameRenderer.mixinextras$bridge$renderWithTooltip$59(GameRenderer.java)
+	at knot//net.minecraft.client.renderer.GameRenderer.wrapOperation$zgk000$fabric-screen-api-v1$onRenderScreen(GameRenderer.java:915)
+	at knot//net.minecraft.client.renderer.GameRenderer.render(GameRenderer.java:572)
+	at knot//net.minecraft.client.Minecraft.runTick(Minecraft.java:1353)
+	at knot//net.minecraft.client.Minecraft.run(Minecraft.java:936)
+	at knot//net.minecraft.client.main.Main.main(Main.java:265)
+	at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:480)
+	at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:74)
+	at net.fabricmc.loader.impl.launch.knot.KnotClient.main(KnotClient.java:23)
+	at net.fabricmc.devlaunchinjector.Main.main(Main.java:86)
+Caused by: java.lang.NoSuchMethodException: com.mojang.blaze3d.vertex.PoseStack$Pose.<init>(org.joml.Matrix4f,org.joml.Matrix3f)
+	at java.base/java.lang.Class.getConstructor0(Class.java:3761)
+	at java.base/java.lang.Class.getDeclaredConstructor(Class.java:2930)
+	at knot//com.mojang.blaze3d.vertex.PoseStack.createPose(PoseStack.java:547)
+	... 15 more
+
+
+A detailed walkthrough of the error, its code path and all known details is as follows:
+---------------------------------------------------------------------------------------
+
+-- Head --
+Thread: Render thread
+Stacktrace:
+	at knot//com.mojang.blaze3d.vertex.PoseStack.createPose(PoseStack.java:551)
+	at knot//com.mojang.blaze3d.vertex.PoseStack.handler$zma000$graphene$onPush(PoseStack.java:530)
+	at knot//com.mojang.blaze3d.vertex.PoseStack.pushPose(PoseStack.java)
+	at knot//net.minecraft.client.gui.components.SplashRenderer.render(SplashRenderer.java:24)
+	at knot//net.minecraft.client.gui.screens.TitleScreen.render(TitleScreen.java:263)
+	at knot//net.minecraft.client.gui.screens.Screen.renderWithTooltip(Screen.java:113)
+	at knot//net.minecraft.client.renderer.GameRenderer.mixinextras$bridge$renderWithTooltip$59(GameRenderer.java)
+	at knot//net.minecraft.client.renderer.GameRenderer.wrapOperation$zgk000$fabric-screen-api-v1$onRenderScreen(GameRenderer.java:915)
+
+-- Screen render details --
+Details:
+	Screen name: net.minecraft.client.gui.screens.TitleScreen
+	Mouse location: Scaled: (236.000000, 218.000000). Absolute: (472.000000, 436.000000)
+	Screen size: Scaled: (427, 240). Absolute: (854, 480). Scale factor of 2.000000
+Stacktrace:
+	at knot//net.minecraft.client.renderer.GameRenderer.render(GameRenderer.java:572)
+	at knot//net.minecraft.client.Minecraft.runTick(Minecraft.java:1353)
+	at knot//net.minecraft.client.Minecraft.run(Minecraft.java:936)
+	at knot//net.minecraft.client.main.Main.main(Main.java:265)
+	at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:480)
+	at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:74)
+	at net.fabricmc.loader.impl.launch.knot.KnotClient.main(KnotClient.java:23)
+	at net.fabricmc.devlaunchinjector.Main.main(Main.java:86)
+
+-- Uptime --
+Details:
+	JVM uptime: 21.600s
+	Wall uptime: 10.992s
+	High-res time: 9.831s
+	Client ticks: 149 ticks / 7.450s
+Stacktrace:
+	at knot//net.minecraft.client.Minecraft.fillReport(Minecraft.java:2382)
+	at knot//net.minecraft.client.Minecraft.emergencySaveAndCrash(Minecraft.java:1005)
+	at knot//net.minecraft.client.Minecraft.run(Minecraft.java:957)
+	at knot//net.minecraft.client.main.Main.main(Main.java:265)
+	at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:480)
+	at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:74)
+	at net.fabricmc.loader.impl.launch.knot.KnotClient.main(KnotClient.java:23)
+	at net.fabricmc.devlaunchinjector.Main.main(Main.java:86)
+
+-- Last reload --
+Details:
+	Reload number: 1
+	Reload reason: initial
+	Finished: Yes
+	Packs: vanilla, fabric, cloth-config, fabric-api, fabric-api-base, fabric-api-lookup-api-v1, fabric-biome-api-v1, fabric-block-api-v1, fabric-block-view-api-v2, fabric-blockrenderlayer-v1, fabric-client-gametest-api-v1, fabric-client-tags-api-v1, fabric-command-api-v1, fabric-command-api-v2, fabric-commands-v0, fabric-content-registries-v0, fabric-convention-tags-v1, fabric-convention-tags-v2, fabric-crash-report-info-v1, fabric-data-attachment-api-v1, fabric-data-generation-api-v1, fabric-dimensions-v1, fabric-entity-events-v1, fabric-events-interaction-v0, fabric-game-rule-api-v1, fabric-gametest-api-v1, fabric-item-api-v1, fabric-item-group-api-v1, fabric-key-binding-api-v1, fabric-keybindings-v0, fabric-lifecycle-events-v1, fabric-loot-api-v2, fabric-loot-api-v3, fabric-message-api-v1, fabric-model-loading-api-v1, fabric-networking-api-v1, fabric-object-builder-api-v1, fabric-particles-v1, fabric-recipe-api-v1, fabric-registry-sync-v0, fabric-renderer-api-v1, fabric-renderer-indigo, fabric-rendering-data-attachment-v1, fabric-rendering-fluids-v1, fabric-rendering-v1, fabric-resource-conditions-api-v1, fabric-resource-loader-v0, fabric-screen-api-v1, fabric-screen-handler-api-v1, fabric-sound-api-v1, fabric-tag-api-v1, fabric-transfer-api-v1, fabric-transitive-access-wideners-v1, fabricloader, forgeconfigapiport
+
+-- System Details --
+Details:
+	Minecraft Version: 1.21.5
+	Minecraft Version ID: 1.21.5
+	Operating System: Windows 10 (amd64) version 10.0
+	Java Version: 21.0.2, Oracle Corporation
+	Java VM Version: OpenJDK 64-Bit Server VM (mixed mode, sharing), Oracle Corporation
+	Memory: 179306496 bytes (171 MiB) / 1157627904 bytes (1104 MiB) up to 4280287232 bytes (4082 MiB)
+	CPUs: 8
+	Processor Vendor: GenuineIntel
+	Processor Name: Intel(R) Core(TM) i7-7700 CPU @ 3.60GHz
+	Identifier: Intel64 Family 6 Model 158 Stepping 9
+	Microarchitecture: Kaby Lake
+	Frequency (GHz): 3.60
+	Number of physical packages: 1
+	Number of physical CPUs: 4
+	Number of logical CPUs: 8
+	Graphics card #0 name: NVIDIA GeForce GTX 750 Ti
+	Graphics card #0 vendor: NVIDIA
+	Graphics card #0 VRAM (MiB): 2048.00
+	Graphics card #0 deviceId: VideoController1
+	Graphics card #0 versionInfo: 31.0.15.3758
+	Memory slot #0 capacity (MiB): 4096.00
+	Memory slot #0 clockSpeed (GHz): 2.40
+	Memory slot #0 type: DDR4
+	Memory slot #1 capacity (MiB): 4096.00
+	Memory slot #1 clockSpeed (GHz): 2.40
+	Memory slot #1 type: DDR4
+	Memory slot #2 capacity (MiB): 8192.00
+	Memory slot #2 clockSpeed (GHz): 2.40
+	Memory slot #2 type: DDR4
+	Virtual memory max (MiB): 25575.04
+	Virtual memory used (MiB): 14795.41
+	Swap memory total (MiB): 9251.43
+	Swap memory used (MiB): 1862.91
+	Space in storage for jna.tmpdir (MiB): <path not set>
+	Space in storage for org.lwjgl.system.SharedLibraryExtractPath (MiB): <path not set>
+	Space in storage for io.netty.native.workdir (MiB): <path not set>
+	Space in storage for java.io.tmpdir (MiB): available: 180994.38, total: 238157.16
+	Space in storage for workdir (MiB): available: 280832.66, total: 457544.81
+	JVM Flags: 0 total; 
+	Fabric Mods: 
+		cloth-basic-math: cloth-basic-math 0.6.1
+		cloth-config: Cloth Config v17 18.0.145
+		fabric-api: Fabric API 0.119.5+1.21.5
+		fabric-api-base: Fabric API Base 0.4.62+73a52b4b07
+		fabric-api-lookup-api-v1: Fabric API Lookup API (v1) 1.6.95+86c3a9f107
+		fabric-biome-api-v1: Fabric Biome API (v1) 16.0.7+2dd063df07
+		fabric-block-api-v1: Fabric Block API (v1) 1.0.37+86c3a9f107
+		fabric-block-view-api-v2: Fabric BlockView API (v2) 1.0.26+aa6d566c07
+		fabric-blockrenderlayer-v1: Fabric BlockRenderLayer Registration (v1) 2.0.16+86c3a9f107
+		fabric-client-gametest-api-v1: Fabric Client Game Test API (v1) 4.1.10+f3ffa98907
+		fabric-client-tags-api-v1: Fabric Client Tags 1.1.37+86c3a9f107
+		fabric-command-api-v1: Fabric Command API (v1) 1.2.70+f71b366f07
+		fabric-command-api-v2: Fabric Command API (v2) 2.2.49+73a52b4b07
+		fabric-commands-v0: Fabric Commands (v0) 0.2.87+df3654b307
+		fabric-content-registries-v0: Fabric Content Registries (v0) 10.0.11+216530c807
+		fabric-convention-tags-v1: Fabric Convention Tags 2.1.27+7f945d5b07
+		fabric-convention-tags-v2: Fabric Convention Tags (v2) 2.14.1+277f99c707
+		fabric-crash-report-info-v1: Fabric Crash Report Info (v1) 0.3.12+86c3a9f107
+		fabric-data-attachment-api-v1: Fabric Data Attachment API (v1) 1.6.6+7b20cbb007
+		fabric-data-generation-api-v1: Fabric Data Generation API (v1) 22.3.1+d94614b807
+		fabric-dimensions-v1: Fabric Dimensions API (v1) 4.0.16+86c3a9f107
+		fabric-entity-events-v1: Fabric Entity Events (v1) 2.0.25+27c1078f07
+		fabric-events-interaction-v0: Fabric Events Interaction (v0) 4.0.13+73a52b4b07
+		fabric-game-rule-api-v1: Fabric Game Rule API (v1) 1.0.70+c327076a07
+		fabric-gametest-api-v1: Fabric Game Test API (v1) 3.1.1+7b20cbb007
+		fabric-item-api-v1: Fabric Item API (v1) 11.3.1+eeb42f0207
+		fabric-item-group-api-v1: Fabric Item Group API (v1) 4.2.8+3459fc6107
+		fabric-key-binding-api-v1: Fabric Key Binding API (v1) 1.0.63+ecf51cdc07
+		fabric-keybindings-v0: Fabric Key Bindings (v0) 0.2.61+df3654b307
+		fabric-lifecycle-events-v1: Fabric Lifecycle Events (v1) 2.5.13+5cbce67307
+		fabric-loot-api-v2: Fabric Loot API (v2) 3.0.47+3f89f5a507
+		fabric-loot-api-v3: Fabric Loot API (v3) 1.0.35+86c3a9f107
+		fabric-message-api-v1: Fabric Message API (v1) 6.0.33+86c3a9f107
+		fabric-model-loading-api-v1: Fabric Model Loading API (v1) 5.0.2+55bce67a07
+		fabric-networking-api-v1: Fabric Networking API (v1) 4.4.0+f3ffa98907
+		fabric-object-builder-api-v1: Fabric Object Builder API (v1) 21.0.0+7b20cbb007
+		fabric-particles-v1: Fabric Particles (v1) 4.0.22+86c3a9f107
+		fabric-recipe-api-v1: Fabric Recipe API (v1) 8.1.6+052a85d007
+		fabric-registry-sync-v0: Fabric Registry Sync (v0) 6.1.20+b556383207
+		fabric-renderer-api-v1: Fabric Renderer API (v1) 6.0.0+55bce67a07
+		fabric-renderer-indigo: Fabric Renderer - Indigo 3.0.0+55bce67a07
+		fabric-rendering-data-attachment-v1: Fabric Rendering Data Attachment (v1) 0.3.64+73761d2e07
+		fabric-rendering-fluids-v1: Fabric Rendering Fluids (v1) 3.1.27+86c3a9f107
+		fabric-rendering-v1: Fabric Rendering (v1) 11.1.11+081cc04307
+		fabric-resource-conditions-api-v1: Fabric Resource Conditions API (v1) 5.0.21+73a52b4b07
+		fabric-resource-loader-v0: Fabric Resource Loader (v0) 3.1.6+02ca679607
+		fabric-screen-api-v1: Fabric Screen API (v1) 2.0.46+86c3a9f107
+		fabric-screen-handler-api-v1: Fabric Screen Handler API (v1) 1.3.127+c327076a07
+		fabric-sound-api-v1: Fabric Sound API (v1) 1.0.38+86c3a9f107
+		fabric-tag-api-v1: Fabric Tag API (v1) 1.0.16+ecf51cdc07
+		fabric-transfer-api-v1: Fabric Transfer API (v1) 5.4.23+7b20cbb007
+		fabric-transitive-access-wideners-v1: Fabric Transitive Access Wideners (v1) 6.3.17+f17a180c07
+		fabricloader: Fabric Loader 0.16.14
+		forgeconfigapiport: Forge Config API Port 21.5.1
+		graphene: Graphene 1.5
+		java: OpenJDK 64-Bit Server VM 21
+		minecraft: Minecraft 1.21.5
+		mixinextras: MixinExtras 0.4.1
+	Launched Version: Fabric
+	Backend library: LWJGL version 3.3.3-snapshot
+	Backend API: NVIDIA GeForce GTX 750 Ti/PCIe/SSE2 GL version 3.2.0 NVIDIA 537.58, NVIDIA Corporation
+	Window size: 854x480
+	GFLW Platform: win32
+	Render Extensions: GL_KHR_debug, GL_ARB_vertex_attrib_binding, GL_ARB_direct_state_access
+	GL debug messages: 
+	Is Modded: Definitely; Client brand changed to 'fabric'
+	Universe: 400921fb54442d18
+	Type: Client (map_client.txt)
+	Graphics mode: fancy
+	Render Distance: 12/12 chunks
+	Resource Packs: vanilla, fabric, cloth-config, fabric-api, fabric-api-base, fabric-api-lookup-api-v1, fabric-biome-api-v1, fabric-block-api-v1, fabric-block-view-api-v2, fabric-blockrenderlayer-v1, fabric-client-gametest-api-v1, fabric-client-tags-api-v1, fabric-command-api-v1, fabric-command-api-v2, fabric-commands-v0, fabric-content-registries-v0, fabric-convention-tags-v1, fabric-convention-tags-v2, fabric-crash-report-info-v1, fabric-data-attachment-api-v1, fabric-data-generation-api-v1, fabric-dimensions-v1, fabric-entity-events-v1, fabric-events-interaction-v0, fabric-game-rule-api-v1, fabric-gametest-api-v1, fabric-item-api-v1, fabric-item-group-api-v1, fabric-key-binding-api-v1, fabric-keybindings-v0, fabric-lifecycle-events-v1, fabric-loot-api-v2, fabric-loot-api-v3, fabric-message-api-v1, fabric-model-loading-api-v1, fabric-networking-api-v1, fabric-object-builder-api-v1, fabric-particles-v1, fabric-recipe-api-v1, fabric-registry-sync-v0, fabric-renderer-api-v1, fabric-renderer-indigo, fabric-rendering-data-attachment-v1, fabric-rendering-fluids-v1, fabric-rendering-v1, fabric-resource-conditions-api-v1, fabric-resource-loader-v0, fabric-screen-api-v1, fabric-screen-handler-api-v1, fabric-sound-api-v1, fabric-tag-api-v1, fabric-transfer-api-v1, fabric-transitive-access-wideners-v1, fabricloader, forgeconfigapiport
+	Current Language: en_us
+	Locale: zh_CN
+	System encoding: GBK
+	File encoding: GBK
+	CPU: 8x Intel(R) Core(TM) i7-7700 CPU @ 3.60GHz

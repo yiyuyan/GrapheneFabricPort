@@ -53,7 +53,7 @@ public abstract class ItemEntityMixin {
      */
     @Unique
     private boolean shouldProcess() {
-        return OpenIO.get() && !((ItemEntity)(Object)this).level().isClientSide;
+        return OpenIO.get() && !((ItemEntity)(Object)this).level().isClientSide();
     }
 
     /**

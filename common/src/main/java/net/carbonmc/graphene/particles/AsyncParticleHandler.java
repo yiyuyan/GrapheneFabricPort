@@ -54,7 +54,7 @@ public class AsyncParticleHandler {
 
     public static void addParticle(Level level, ParticleOptions particle, double x, double y, double z,
                                    double xSpeed, double ySpeed, double zSpeed) {
-        if (!CoolConfig.ASYNC_PARTICLES.get() || level.isClientSide) {
+        if (!CoolConfig.ASYNC_PARTICLES.get() || level.isClientSide()) {
             level.addParticle(particle, x, y, z, xSpeed, ySpeed, zSpeed);
             return;
         }

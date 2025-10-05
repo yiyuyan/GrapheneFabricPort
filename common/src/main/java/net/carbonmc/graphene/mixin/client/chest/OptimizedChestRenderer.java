@@ -3,6 +3,7 @@ package net.carbonmc.graphene.mixin.client.chest;
 import net.carbonmc.graphene.config.CoolConfig;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderDispatcher;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
+import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -23,10 +24,9 @@ public abstract class OptimizedChestRenderer {
 
      // 处理箱子渲染优化
 
-    @Inject(method = "getRenderer", at = @At("HEAD"), cancellable = true)
-    private <E extends BlockEntity> void handleRendering(
-            E entity,
-            CallbackInfoReturnable<BlockEntityRenderer<E>> cir) {
+    @Inject(method = "getRenderer(Lnet/minecraft/world/level/block/entity/BlockEntity;)Lnet/minecraft/client/renderer/blockentity/BlockEntityRenderer;", at = @At("HEAD"), cancellable = true)
+    private <E extends BlockEntity,S extends BlockEntityRenderState> void handleRendering(
+            E entity, CallbackInfoReturnable<BlockEntityRenderer<E, S>> cir) {
 
         // 快速检查是否应该跳过优化
         if (!shouldOptimizeRendering(entity)) {

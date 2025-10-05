@@ -30,8 +30,9 @@ repositories {
         url = 'https://cursemaven.com'
     }
     maven {
-        url 'https://lss233.littleservice.cn/repositories/minecraft/'
-    }
+            name = 'Fabric'
+            url = 'https://maven.fabricmc.net/'
+        }
     maven {url = 'https://repo1.maven.org/maven2/'}
     maven { url = 'https://repo.spongepowered.org/repository/maven-public/' }
     maven { url 'https://maven.aliyun.com/repository/public' }
@@ -49,7 +50,7 @@ dependencies {
 
     compileOnly 'com.electronwill.night-config:core:3.6.0'
     compileOnly 'com.electronwill.night-config:toml:3.6.0'
-    implementation "maven.modrinth:forge-config-api-port:9IqKMm2N"
+    implementation "maven.modrinth:forge-config-api-port:3Zr2vML8"
 
     implementation 'com.esotericsoftware:kryo:5.6.2'
     implementation 'org.apache.commons:commons-math3:3.6.1'

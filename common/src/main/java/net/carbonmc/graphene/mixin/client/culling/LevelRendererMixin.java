@@ -2,14 +2,18 @@ package net.carbonmc.graphene.mixin.client.culling;
 
 import net.carbonmc.graphene.engine.cull.CullingEngineManager;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+import javax.annotation.Nullable;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.Set;
@@ -18,14 +22,14 @@ import java.util.Set;
 public abstract class LevelRendererMixin {
     private final Set<BlockEntity> graphene$culledBlockEntities = new HashSet<>();
 
-    @Inject(method = "setupRender", at = @At("HEAD"))
+    @Inject(method = "<init>", at = @At("TAIL"))
     private void graphene$onSetupRender(CallbackInfo ci) {
         CullingEngineManager.updateVisibleChunks(
                 Minecraft.getInstance().options.getEffectiveRenderDistance()
         );
     }
 
-    @Redirect(
+    /*@Redirect(
             method = "renderBlockEntities",
             at = @At(
                     value = "INVOKE",
@@ -40,5 +44,5 @@ public abstract class LevelRendererMixin {
             }
         }
         return graphene$culledBlockEntities.iterator();
-    }
+    }*/
 }

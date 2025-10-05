@@ -24,7 +24,7 @@ public class CoolConfig {
     public static final ForgeConfigSpec.ConfigValue<List<? extends String>> LOD_PARTICLE_BLACKLIST;
     //一些啸东西
     public static final ForgeConfigSpec.BooleanValue fpsoo;
-
+    public static final ForgeConfigSpec.BooleanValue VILLAGER_MOVE_OPTIMIZE;
 
     //yellow d/o（r）g/e的啸东西
     public static final ForgeConfigSpec.BooleanValue enableReflex;
@@ -313,6 +313,9 @@ public class CoolConfig {
                 .define("disableEntityCollisions", true);
 
         BUILDER.push("实体Tick优化 | Entity Tick Optimization");
+        VILLAGER_MOVE_OPTIMIZE = BUILDER
+                .comment("优化村民在1x1空间内的AI")
+                .define("villagerMoveOptimize", true);
         optimizeEntities = BUILDER.comment(
                         "启用实体tick优化",
                         "Enable entity tick optimization")

@@ -6,9 +6,9 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 
 @Mixin(Particle.class)
 public interface ParticleAccessor {
-    @Accessor("alpha")
+    /*@Accessor("alpha")
     float getAlphaAccessor();
 
     @Accessor("alpha")
-    void setAlphaAccessor(float alpha);
+    void setAlphaAccessor(float alpha);*/
 }

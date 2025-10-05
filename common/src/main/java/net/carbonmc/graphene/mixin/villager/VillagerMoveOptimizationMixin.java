@@ -1,5 +1,6 @@
 package net.carbonmc.graphene.mixin.villager;
 
+import net.carbonmc.graphene.config.CoolConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.ai.Brain;
@@ -21,6 +22,7 @@ public abstract class VillagerMoveOptimizationMixin {
 
     @Inject(method = "customServerAiStep", at = @At("HEAD"), cancellable = true)
     private void onCustomServerAiStep(CallbackInfo ci) {
+        if(!CoolConfig.VILLAGER_MOVE_OPTIMIZE.get()) return;
         Villager villager = (Villager)(Object)this;
         if (!(villager.level() instanceof ServerLevel)) return;
 

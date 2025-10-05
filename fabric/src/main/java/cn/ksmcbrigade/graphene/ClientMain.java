@@ -2,6 +2,8 @@ package cn.ksmcbrigade.graphene;
 
 import cn.ksmcbrigade.graphene.gui.ClothConfigScreenFactory;
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientWorldEvents;
+import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityFeatureRenderEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 
@@ -12,7 +14,6 @@ import net.minecraft.client.gui.screens.Screen;
 public class ClientMain implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
-
     }
 
     public static Screen getConfigScreen(){

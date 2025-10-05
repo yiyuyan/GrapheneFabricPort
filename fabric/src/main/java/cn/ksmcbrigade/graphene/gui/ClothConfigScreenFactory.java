@@ -98,6 +98,7 @@ public final class ClothConfigScreenFactory {
         ConfigCategory entity = builder.getOrCreateCategory(Component.literal("实体优化"));
         entity.addEntry(bool(eb, "禁用实体碰撞", CoolConfig.disableEntityCollisions));
         entity.addEntry(bool(eb, "实体Tick优化", CoolConfig.optimizeEntities));
+        entity.addEntry(bool(eb, "村民优化", CoolConfig.VILLAGER_MOVE_OPTIMIZE));
         entity.addEntry(intSlider(eb, "水平范围", 1, 256, CoolConfig.horizontalRange));
         entity.addEntry(intSlider(eb, "垂直范围", 1, 256, CoolConfig.verticalRange));
         entity.addEntry(bool(eb, "忽略死亡实体", CoolConfig.ignoreDeadEntities));

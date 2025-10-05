@@ -1,13 +1,15 @@
 pluginManagement {
     repositories {
-        maven {
-            url 'https://lss233.littleservice.cn/repositories/minecraft/'
-        }
+        gradlePluginPortal()
+        mavenCentral()
         maven{
             name = "MavenCentral"
             url = 'https://repo1.maven.org/maven2'
         }
-        maven { url 'https://maven.aliyun.com/repository/public' }
+        maven {
+            name = 'Fabric'
+            url = uri('https://maven.fabricmc.net')
+        }
         exclusiveContent {
             forRepository {
                 maven {
